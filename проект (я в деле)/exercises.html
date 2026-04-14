@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Упражнения — Отпусти</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header class="navbar">
+        <div class="logo">Отпусти</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="meditation.html">Медитации</a></li>
+                <li><a href="exercises.html" class="active">Упражнения</a></li>
+                <li><a href="pricing.html">Тарифы</a></li>
+                <li><a href="progress.html">Прогресс</a></li>
+				<li><a href="profile.html" >Профиль</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <h1>💪 Упражнения</h1>
+        <p class="subtitle">Практики для снятия напряжения и развития осознанности</p>
+
+        <!-- Категории (кликабельные, открывают модальное окно) -->
+        <div class="exercise-categories">
+            <div class="category-card" data-type="breathing">
+                <span class="category-icon">🌬️</span>
+                <h3>Дыхательные</h3>
+                <p>5 упражнений</p>
+            </div>
+            <div class="category-card" data-type="stretching">
+                <span class="category-icon">🧘</span>
+                <h3>Растяжка</h3>
+                <p>8 упражнений</p>
+            </div>
+            <div class="category-card" data-type="visualization">
+                <span class="category-icon">👁️</span>
+                <h3>Визуализация</h3>
+                <p>6 упражнений</p>
+            </div>
+            <div class="category-card premium-card">
+                <span class="category-icon">🔮</span>
+                <h3>Премиум</h3>
+                <p>12 эксклюзивных</p>
+                <span class="premium-badge">🔒</span>
+            </div>
+        </div>
+
+        <!-- Дыхательные практики -->
+        <h2>🌬️ Дыхательные практики</h2>
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-info">
+                    <h4>Квадратное дыхание</h4>
+                    <p>4-4-4-4: вдох, задержка, выдох, задержка</p>
+                    <span class="duration">⏱ 3 мин</span>
+                </div>
+                <button class="start-btn" data-type="breathing">Начать</button>
+            </div>
+            <div class="exercise-item">
+                <div class="exercise-info">
+                    <h4>4-7-8 Техника</h4>
+                    <p>Для быстрого расслабления перед сном</p>
+                    <span class="duration">⏱ 5 мин</span>
+                </div>
+                <button class="start-btn" data-type="breathing">Начать</button>
+            </div>
+            <div class="exercise-item">
+                <div class="exercise-info">
+                    <h4>Осознанное дыхание</h4>
+                    <p>Наблюдайте за естественным ритмом</p>
+                    <span class="duration">⏱ 10 мин</span>
+                </div>
+                <button class="start-btn" data-type="breathing">Начать</button>
+            </div>
+        </div>
+
+        <!-- Телесные практики -->
+        <h2>🧘 Телесные практики</h2>
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-info">
+                    <h4>Сканирование тела</h4>
+                    <p>Постепенное расслабление каждой части</p>
+                    <span class="duration">⏱ 15 мин</span>
+                </div>
+                <button class="start-btn" data-type="stretching">Начать</button>
+            </div>
+            <div class="exercise-item premium-item">
+                <div class="exercise-info">
+                    <h4>Йога для шеи</h4>
+                    <p>Снятие напряжения после работы</p>
+                    <span class="duration">⏱ 8 мин</span>
+                </div>
+                <span class="premium-lock">🔒 Premium</span>
+            </div>
+        </div>
+
+        <!-- Визуализация -->
+        <h2>👁️ Визуализация</h2>
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-info">
+                    <h4>Тихое место</h4>
+                    <p>Путешествие в безопасное пространство</p>
+                    <span class="duration">⏱ 12 мин</span>
+                </div>
+                <button class="start-btn" data-type="visualization">Начать</button>
+            </div>
+            <div class="exercise-item">
+                <div class="exercise-info">
+                    <h4>Горное озеро</h4>
+                    <p>Визуализация чистого горного воздуха</p>
+                    <span class="duration">⏱ 10 мин</span>
+                </div>
+                <button class="start-btn" data-type="visualization">Начать</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно упражнений -->
+    <div id="exercise-modal" class="modal hidden">
+        <div class="modal-content exercise-modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="ex-title">Название упражнения</h3>
+            
+            <div id="ex-content" class="ex-content">
+                <!-- Сюда JS подставит анимацию или иконку -->
+            </div>
+            
+            <div id="ex-instruction" class="ex-instruction">Нажмите "Начать" для запуска</div>
+            <div id="ex-timer" class="ex-timer">00:00</div>
+            
+            <div class="ex-controls">
+                <button id="ex-start" class="rec-btn primary">▶ Начать</button>
+                <button id="ex-pause" class="rec-btn secondary" disabled>⏸ Пауза</button>
+                
+                <div class="sound-control">
+                    <label for="ex-sound">🔊 Фоновый звук:</label>
+                    <select id="ex-sound">
+                        <option value="none">Без звука</option>
+                        <option value="rain">🌧️ Дождь</option>
+                        <option value="ocean">🌊 Океан</option>
+                        <option value="forest">🌲 Лес</option>
+                        <option value="whitenoise">📻 Белый шум</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение скрипта -->
+    <script src="script.js"></script>
+</body>
+</html>

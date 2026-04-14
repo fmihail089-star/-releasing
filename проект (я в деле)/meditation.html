@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медитации — Отпусти</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Отпусти</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="meditation.html" class="active">Медитации</a></li>
+                <li><a href="exercises.html">Упражнения</a></li>
+                <li><a href="pricing.html">Тарифы</a></li>
+                <li><a href="progress.html">Прогресс</a></li>
+				<li><a href="profile.html" >Профиль</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <h1>🧘 Медитации</h1>
+        <p class="subtitle">Выберите практику под ваше состояние</p>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="relax">Релакс</button>
+            <button class="filter-btn" data-filter="sleep">Для сна</button>
+            <button class="filter-btn" data-filter="focus">Фокус</button>
+            <button class="filter-btn" data-filter="anxiety">От тревоги</button>
+        </div>
+
+        <!-- Список медитаций -->
+        <div class="meditation-grid">
+            <div class="meditation-card" data-category="relax">
+                <div class="meditation-icon">🌅</div>
+                <h3>Утреннее спокойствие</h3>
+                <p>10 минут • Начинающий</p>
+                <button class="play-btn">▶ Воспроизвести</button>
+            </div>
+
+            <div class="meditation-card" data-category="sleep">
+                <div class="meditation-icon">🌙</div>
+                <h3>Глубокий сон</h3>
+                <p>20 минут • Все уровни</p>
+                <button class="play-btn">▶ Воспроизвести</button>
+            </div>
+
+            <div class="meditation-card premium" data-category="focus">
+                <div class="meditation-icon">🎯</div>
+                <h3>Концентрация</h3>
+                <p>15 минут • Продвинутый</p>
+                <span class="premium-badge">🔒 Premium</span>
+            </div>
+
+            <div class="meditation-card" data-category="anxiety">
+                <div class="meditation-icon">💙</div>
+                <h3>Снятие тревоги</h3>
+                <p>12 минут • Начинающий</p>
+                <button class="play-btn">▶ Воспроизвести</button>
+            </div>
+
+            <div class="meditation-card" data-category="relax">
+                <div class="meditation-icon">🌊</div>
+                <h3>Океан спокойствия</h3>
+                <p>25 минут • Все уровни</p>
+                <button class="play-btn">▶ Воспроизвести</button>
+            </div>
+
+            <div class="meditation-card premium" data-category="sleep">
+                <div class="meditation-icon">✨</div>
+                <h3>Осознанные сны</h3>
+                <p>30 минут • Продвинутый</p>
+                <span class="premium-badge">🔒 Premium</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно плеера -->
+    <div id="player-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="player-title">Название медитации</h3>
+            <div class="player-controls">
+                <button id="play-pause">⏯</button>
+                <input type="range" id="progress-bar" value="0" max="100">
+                <span id="time-display">00:00 / 00:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Специфичная логика для страницы медитаций
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.meditation-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        document.querySelectorAll('.play-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.meditation-card');
+                const title = card.querySelector('h3').textContent;
+                document.getElementById('player-title').textContent = title;
+                document.getElementById('player-modal').classList.remove('hidden');
+            });
+        });
+
+        document.querySelector('.close-modal').addEventListener('click', () => {
+            document.getElementById('player-modal').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отпусти </title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header class="navbar">
+        <div class="logo">Отпусти</div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="meditation.html">Медитации</a></li>
+                <li><a href="exercises.html">Упражнения</a></li>
+                <li><a href="pricing.html">Тарифы</a></li>
+                <li><a href="progress.html">Прогресс</a></li>
+				<li><a href="profile.html" >Профиль</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Секция настроения с рекомендациями -->
+        <section id="mood-check" class="card">
+            <h2>Как вы себя чувствуете?</h2>
+            <p>Выберите ваше настроение, и мы подберём практику</p>
+            
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="great">😊 Отлично</button>
+                <button class="mood-btn" data-mood="good">🙂 Хорошо</button>
+                <button class="mood-btn" data-mood="neutral">😐 Нормально</button>
+                <button class="mood-btn" data-mood="sad">😔 Грустно</button>
+                <button class="mood-btn" data-mood="anxious">😰 Тревожно</button>
+            </div>
+
+            <!-- Блок рекомендации (скрыт по умолчанию) -->
+            <div id="recommendation" class="recommendation-box hidden">
+                <div class="recommendation-header">
+                    <span id="rec-icon" class="rec-icon">✨</span>
+                    <h3 id="rec-title">Рекомендация для вас</h3>
+                </div>
+                <p id="rec-text" class="rec-text"></p>
+                
+                <div class="rec-actions">
+                    <button id="rec-primary" class="rec-btn primary">🎧 Начать практику</button>
+                    <button id="rec-secondary" class="rec-btn secondary">📚 Узнать больше</button>
+                </div>
+                
+                <button id="rec-close" class="rec-close">&times; Закрыть</button>
+            </div>
+        </section>
+        <!-- Секция фоновых звуков -->
+        <section id="sounds" class="card">
+            <h2>Фоновые звуки</h2>
+            <div class="sound-grid">
+            	<div class="sound-item" data-audio="rain">🌧️ Дождь</div>
+            	<div class="sound-item" data-audio="ocean">🌊 Океан</div>
+                <div class="sound-item" data-audio="forest">🌲 Лес</div>
+                <div class="sound-item" data-audio="whitenoise">📻 Белый шум</div>
+    	    </div>
+    	<!-- Скрытый аудио-плеер -->
+    	   <audio id="background-audio" preload="metadata"></audio>
+        </section>
+        <!-- Секция дневника -->
+        <section id="diary" class="card premium-blur">
+            <h2>Дневник настроения</h2>
+            <p>Отслеживайте изменения настроения и получайте персональные инсайты</p>
+            <button class="action-btn">Добавить запись</button>
+            <div class="premium-lock">
+                <span>🔒 Подключите премиум, чтобы скрыть рекламу и открыть все функции</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подключение скрипта -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+document.addEventListener('DOMContentLoaded', () => {
+
+  // === 1. Базовая навигация (подсветка активного пункта) ===
+  const navLinks = document.querySelectorAll('.navbar a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      // Если ссылка ведет на другую страницу, браузер сам перейдет.
+      // Активный класс ставим для UX, если это SPA или для обратной кнопки
+      navLinks.forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // === 2. Логика настроения и рекомендаций (index.html) ===
+  const moodButtons = document.querySelectorAll('.mood-btn');
+  const recBox = document.getElementById('recommendation');
+  const recIcon = document.getElementById('rec-icon');
+  const recTitle = document.getElementById('rec-title');
+  const recText = document.getElementById('rec-text');
+  const recPrimary = document.getElementById('rec-primary');
+  const recSecondary = document.getElementById('rec-secondary');
+  const recClose = document.getElementById('rec-close');
+
+  const recommendations = {
+    great: {
+      icon: '🌟', title: 'Отличное настроение!',
+      text: 'Идеальное время для развития! Попробуйте медитацию на благодарность или практику визуализации целей.',
+      primary: '🎯 Медитация "Благодарность"', secondary: '💡 Советы по продуктивности', link: 'meditation.html?filter=focus'
+    },
+    good: {
+      icon: '😊', title: 'Хорошее состояние',
+      text: 'Поддержите баланс! Короткая 5-минутная медитация или дыхательное упражнение помогут сохранить гармонию.',
+      primary: '🧘 5-минутная практика', secondary: '📅 Планирование дня', link: 'exercises.html#breathing'
+    },
+    neutral: {
+      icon: '🔄', title: 'Чувствуете нейтральность?',
+      text: 'Возможно, стоит немного перезагрузиться. Попробуйте сканирование тела или осознанное дыхание.',
+      primary: '🌿 Сканирование тела', secondary: '🎵 Фоновые звуки', link: 'meditation.html?filter=relax'
+    },
+    sad: {
+      icon: '💙', title: 'Забота о себе',
+      text: 'Мы рядом. Нежная медитация с состраданием к себе или техника «безопасного места» помогут найти опору.',
+      primary: '💙 Медитация "Объятие"', secondary: '📔 Записать в дневник', link: 'meditation.html?filter=anxiety'
+    },
+    anxious: {
+      icon: '🛡️', title: 'Снижаем тревогу',
+      text: 'Дышите. Техника 4-7-8 или заземляющее упражнение «5-4-3-2-1» помогут быстро успокоить нервную систему.',
+      primary: '🌬️ Дыхание 4-7-8', secondary: '🧠 Техника заземления', link: 'exercises.html#anxiety'
+    }
+  };
+
+  if (moodButtons.length > 0 && recBox) {
+    moodButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        moodButtons.forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+        
+        const mood = this.dataset.mood;
+        const rec = recommendations[mood];
+        if (!rec) return;
+
+        recIcon.textContent = rec.icon;
+        recTitle.textContent = rec.title;
+        recText.textContent = rec.text;
+        recPrimary.textContent = rec.primary;
+        recSecondary.textContent = rec.secondary;
+        recPrimary.dataset.link = rec.link;
+        
+        recBox.classList.remove('hidden');
+        recBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    recPrimary.addEventListener('click', () => {
+      const link = recPrimary.dataset.link;
+      if (link) window.location.href = link;
+    });
+
+    recSecondary.addEventListener('click', () => {
+      alert(`📖 Дополнительная информация:\n${recText.textContent}\n\nОткрываем расширенные материалы...`);
+    });
+
+    recClose.addEventListener('click', () => {
+      recBox.classList.add('hidden');
+      moodButtons.forEach(b => b.classList.remove('selected'));
+    });
+
+    // Закрытие по клику вне блока
+    document.addEventListener('click', (e) => {
+      if (!recBox.contains(e.target) && !e.target.closest('.mood-btn') && !recBox.classList.contains('hidden')) {
+        recBox.classList.add('hidden');
+        moodButtons.forEach(b => b.classList.remove('selected'));
+      }
+    });
+  }
+
+  // === 3. Логика фоновых звуков (index.html) ===
+  const soundItems = document.querySelectorAll('.sound-item');
+  const audioPlayer = document.getElementById('background-audio');
+
+  // 🎵 База звуков (замените URL на свои файлы при деплое)
+  const soundSources = {
+    rain: 'zvulidoshdi.mp3',
+    ocean: 'okean.mp3',
+    forest: 'les.mp3',
+    whitenoise: 'whienois.mp3'
+  };
+
+  if (soundItems.length > 0 && audioPlayer) {
+    let currentlyPlaying = null;
+
+    soundItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const soundType = this.dataset.audio;
+
+        // 1. Если кликнули на уже играющий звук → ПАУЗА
+        if (currentlyPlaying === this) {
+          audioPlayer.pause();
+          audioPlayer.currentTime = 0;
+          this.classList.remove('playing');
+          currentlyPlaying = null;
+          return;
+        }
+
+        // 2. Останавливаем предыдущий звук
+        if (currentlyPlaying) {
+          currentlyPlaying.classList.remove('playing');
+        }
+
+        // 3. Загружаем и запускаем новый
+        audioPlayer.src = soundSources[soundType];
+        audioPlayer.volume = 0.7; // Громкость 70%
+        
+        audioPlayer.play().catch(e => {
+          console.warn('Автовоспроизведение заблокировано:', e);
+          alert('🔊 Кликните ещё раз для запуска звука (требование браузера)');
+        });
+
+        // 4. Обновляем UI
+        this.classList.add('playing');
+        currentlyPlaying = this;
+      });
+    });
+
+    // Сброс UI когда трек заканчивается
+    audioPlayer.addEventListener('ended', () => {
+      if (currentlyPlaying) {
+        currentlyPlaying.classList.remove('playing');
+        currentlyPlaying = null;
+      }
+    });
+
+    // Обработка ошибок загрузки
+    audioPlayer.addEventListener('error', () => {
+      alert('⚠️ Не удалось загрузить звук. Проверьте подключение или пути к файлам.');
+      if (currentlyPlaying) currentlyPlaying.classList.remove('playing');
+      currentlyPlaying = null;
+    });
+  }
+
+  // === 4. Кнопка дневника ===
+  const diaryBtn = document.querySelector('#diary .action-btn');
+  if (diaryBtn) {
+    diaryBtn.addEventListener('click', () => alert('🔒 Функция доступна только в Premium версии'));
+  }
+
+  // === 4. Логика медитаций (meditation.html) ===
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  if (filterBtns.length > 0) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.meditation-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  const playBtns = document.querySelectorAll('.play-btn');
+  if (playBtns.length > 0) {
+    playBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const card = this.closest('.meditation-card');
+        const title = card.querySelector('h3').textContent;
+        document.getElementById('player-title').textContent = title;
+        document.getElementById('player-modal').classList.remove('hidden');
+      });
+    });
+  }
+
+  const closeModal = document.querySelector('.close-modal');
+  if (closeModal) {
+    closeModal.addEventListener('click', () => {
+      document.getElementById('player-modal').classList.add('hidden');
+    });
+    // Закрытие по клику на фон
+    document.getElementById('player-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('player-modal')) {
+        document.getElementById('player-modal').classList.add('hidden');
+      }
+    });
+  }
+
+  // === 5. Логика упражнений (exercises.html) ===
+  document.querySelectorAll('.start-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const name = this.closest('.exercise-item').querySelector('h4').textContent;
+      alert(`🎬 Запуск: "${name}"\nСледуйте инструкциям на экране...`);
+    });
+  });
+
+  document.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('click', function() {
+      alert(`📂 Открыта категория: ${this.querySelector('h3').textContent}`);
+    });
+  });
+
+  // === 6. Логика тарифов (pricing.html) ===
+  const toggleBtns = document.querySelectorAll('.toggle-btn');
+  if (toggleBtns.length > 0) {
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const period = this.dataset.period;
+        document.querySelectorAll('[data-monthly]').forEach(el => {
+          const price = period === 'monthly' ? el.dataset.monthly : el.dataset.yearly;
+          const suffix = period === 'monthly' ? '/мес' : '/год';
+          el.innerHTML = `${price}<span>${suffix}</span>`;
+        });
+      });
+    });
+  }
+
+  const faqBtns = document.querySelectorAll('.faq-question');
+  faqBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const answer = this.nextElementSibling;
+      const toggle = this.querySelector('.faq-toggle');
+      answer.classList.toggle('active');
+      toggle.textContent = answer.classList.contains('active') ? '−' : '+';
+    });
+  });
+
+  // === 7. Логика прогресса (progress.html) ===
+  document.querySelectorAll('.chart-bar').forEach(bar => {
+    bar.addEventListener('mouseenter', function() {
+      const value = this.dataset.label + ': ' + this.textContent + '%';
+      // Можно заменить на тултип, пока alert для наглядности
+      console.log(value);
+    });
+  });
+
+  const addEntryBtn = document.querySelector('.add-entry-btn');
+  if (addEntryBtn) {
+    addEntryBtn.addEventListener('click', () => {
+      const mood = prompt('Как вы себя чувствуете? (отлично/хорошо/нормально/грустно/тревожно)');
+      const note = prompt('Короткая заметка (необязательно):');
+      if (mood) {
+        alert('✅ Запись добавлена в ваш дневник!');
+      }
+    });
+  }
+
+  // Анимация статистики при загрузке
+  const statValues = document.querySelectorAll('.stat-value');
+  if (statValues.length > 0) {
+    statValues.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(10px)';
+      setTimeout(() => {
+        el.style.transition = 'all 0.5s ease';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 200 + (i * 100));
+    });
+  }
+});
